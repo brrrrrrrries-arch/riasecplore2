@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIASECplore | Eksplorasi Minat & Jurusan SMA/SMK berbasis RIASEC</title>
+    
+    <!-- Google Fonts: Space Grotesk (Font Tegas untuk Judul) & Plus Jakarta Sans (Teks Bacaan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Warna Kustom Tailwind (Cream & Biru Muda) + Font Tegas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FDF8F0', // Warna Utama Latar
+                            200: '#F7EFE1', // Warna Kartu / Sekunder Cream
+                            300: '#EFE0C9',
+                            800: '#4A4238',
+                        },
+                        skybrand: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE', // Warna Sekunder Biru Muda Lembut
+                            200: '#BAE6FD',
+                            400: '#38BDF8', // Aksen Biru Muda Cerah
+                            500: '#0EA5E9', // Tombol & Aksen Utama
+                            600: '#0284C7',
+                            900: '#0C4A6E',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(14, 165, 233, 0.12)',
+                        'card': '0 6px 24px -2px rgba(74, 66, 56, 0.08)',
+                        'brutal': '4px 4px 0px 0px rgba(15, 23, 42, 0.9)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-slate-800 font-sans antialiased selection:bg-skybrand-200 selection:text-skybrand-900">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b-2 border-slate-900/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand RIASECplore -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-skybrand-500 border-2 border-slate-900 flex items-center justify-center text-white shadow-brutal group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-none transition-all">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-2xl tracking-tight text-slate-900 block leading-none">
+                            RIASEC<span class="text-skybrand-500">plore</span>
+                        </span>
+                        <span class="text-[11px] font-bold text-slate-600 tracking-wider uppercase">Eksplorasi SMA / SMK</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-bold text-slate-800 hover:text-skybrand-600 transition-colors">Beranda</a>
+                    <a href="#riasec-guide" class="text-sm font-bold text-slate-800 hover:text-skybrand-600 transition-colors">6 Tipe RIASEC</a>
+                    <a href="#blog-section" class="text-sm font-bold text-slate-800 hover:text-skybrand-600 transition-colors">Blog & Jurusan</a>
+                    <button onclick="openQuizModal()" class="font-display px-5 py-2.5 rounded-xl bg-skybrand-500 hover:bg-skybrand-400 text-white border-2 border-slate-900 text-sm font-bold shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> Cek Tipe RIASEC-mu
+                    </button>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="openQuizModal()" class="font-display px-3.5 py-2 rounded-xl bg-skybrand-500 text-white border-2 border-slate-900 text-xs font-bold shadow-sm">
+                        Tes Singkat
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-cream-200 border border-slate-300 text-slate-900 hover:bg-skybrand-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b-2 border-slate-900/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 hover:bg-skybrand-100">Beranda</a>
+            <a href="#riasec-guide" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 hover:bg-skybrand-100">Mengenal Teori RIASEC</a>
+            <a href="#blog-section" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 hover:bg-skybrand-100">Blog Karier & Jurusan</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="beranda" class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-skybrand-200/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-80 h-80 bg-cream-300/60 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-skybrand-100 border-2 border-skybrand-400 text-skybrand-900 text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-skybrand-500 animate-ping"></span>
+                        Khusus Pelajar SMA, SMK, & MA Sederajat!
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6 uppercase">
+                        Petakan Masa Depanmu Bareng <span class="text-skybrand-500 bg-skybrand-100 px-2 rounded-xl border-b-4 border-skybrand-500 inline-block">RIASECplore</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0 font-medium">
+                        Biar nggak salah pilih jurusan kuliah atau bidang kerja setelah lulus sekolah! Baca panduan karier santai, lugas, dan akurat berbasis psikologi <strong class="text-slate-900">RIASEC John Holland</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openQuizModal()" class="font-display w-full sm:w-auto px-7 py-4 rounded-2xl bg-skybrand-500 hover:bg-skybrand-400 text-white border-2 border-slate-900 font-bold text-base shadow-brutal hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Coba Mini Kuis RIASEC (1 Menit)
+                        </button>
+                        <a href="#blog-section" class="font-display w-full sm:w-auto px-7 py-4 rounded-2xl bg-cream-50 hover:bg-cream-200 text-slate-900 border-2 border-slate-900 font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open text-skybrand-600"></i>
+                            Jelajahi Artikel
+                        </a>
+                    </div>
+
+                    <!-- Statistik Ringkas -->
+                    <div class="mt-10 pt-8 border-t-2 border-slate-900/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900">6 Tipe</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-semibold">Kepribadian RIASEC</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-skybrand-600">50+</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-semibold">Rekomendasi Karier</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-semibold">Gratis & Terarah</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Ilustrasi / Kartu Interaktif Kanan -->
+                <div class="lg:col-span-5">
+                    <div class="bg-cream-50 rounded-3xl p-6 sm:p-8 border-2 border-slate-900 shadow-brutal relative">
+                        <!-- Badge Melayang -->
+                        <div class="font-display absolute -top-4 -right-3 bg-skybrand-400 text-slate-900 border-2 border-slate-900 text-xs font-bold px-4 py-1.5 rounded-xl shadow-sm rotate-3">
+                            ⚡ Interactive Explorer
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Kamu Tim Mana Nih?</h3>
+                        <p class="text-sm text-slate-600 mb-5 font-medium">Klik huruf RIASEC di bawah buat intip karaktermu:</p>
+
+                        <!-- Grid 6 Huruf RIASEC -->
+                        <div class="grid grid-cols-3 gap-3 mb-5" id="hero-riasec-grid">
+                            <!-- Diisi via JS -->
+                        </div>
+
+                        <!-- Preview Deskripsi Tipe Terpilih -->
+                        <div id="hero-riasec-preview" class="bg-skybrand-100/80 border-2 border-skybrand-400 rounded-2xl p-4 transition-all">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span id="preview-badge" class="font-display w-10 h-10 rounded-xl bg-skybrand-500 text-white border-2 border-slate-900 font-bold flex items-center justify-center text-xl">R</span>
+                                <div>
+                                    <h4 id="preview-title" class="font-display font-bold text-slate-900 text-base">Realistic (Si Praktis)</h4>
+                                    <span id="preview-tagline" class="text-xs font-bold text-skybrand-900">Suka kerja nyata & alat teknis</span>
+                                </div>
+                            </div>
+                            <p id="preview-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3 font-medium">
+                                Kamu lebih suka praktik langsung daripada cuma teori di kelas. Cocok di bidang teknik, otomotif, pertanian modern, atau olahraga.
+                            </p>
+                            <button onclick="filterFromHero()" class="font-display text-xs font-bold text-skybrand-900 hover:text-skybrand-600 flex items-center gap-1.5 underline decoration-2 underline-offset-4">
+                                Lihat artikel untuk tipe ini <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PANDUAN SINGKAT RIASEC ================= -->
+    <section id="riasec-guide" class="py-14 bg-cream-200/80 border-y-2 border-slate-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="font-display text-xs font-bold uppercase tracking-widest text-skybrand-900 bg-skybrand-200 px-3.5 py-1.5 rounded-lg border border-skybrand-400">Kenalan Dulu Yuk</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-3">Apa Itu Teori Karier RIASEC?</h2>
+                <p class="text-sm sm:text-base text-slate-700 font-medium">
+                    Dikembangkan oleh psikolog John Holland, teori ini membagi minat manusia ke dalam 6 tipe utama supaya kamu bisa menemukan lingkungan belajar & kerja yang paling klik!
+                </p>
+            </div>
+
+            <!-- 6 Kartu Penjelasan RIASEC -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- R -->
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 border-slate-900/15 hover:border-slate-900 transition-all shadow-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-display w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 font-bold text-2xl flex items-center justify-center group-hover:bg-skybrand-500 group-hover:text-white group-hover:border-slate-900 transition-colors">R</div>
+                        <span class="font-display text-xs font-bold px-3 py-1 rounded-lg bg-cream-200 text-slate-800 uppercase">The Doers</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Realistic (Realistis)</h3>
+                    <p class="text-sm text-slate-600 mb-3">Suka bekerja dengan tangan, mesin, alat, alam, atau aktivitas fisik yang hasilnya terlihat nyata.</p>
+                    <p class="text-xs font-bold text-skybrand-700">Jurusan/Karier: Teknik Mesin, DKV Produksi, Agribisnis, RPL, Atlet.</p>
+                </div>
+
+                <!-- I -->
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 border-slate-900/15 hover:border-slate-900 transition-all shadow-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-display w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 font-bold text-2xl flex items-center justify-center group-hover:bg-skybrand-500 group-hover:text-white group-hover:border-slate-900 transition-colors">I</div>
+                        <span class="font-display text-xs font-bold px-3 py-1 rounded-lg bg-cream-200 text-slate-800 uppercase">The Thinkers</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Investigative (Investigatif)</h3>
+                    <p class="text-sm text-slate-600 mb-3">Penasaran tinggi, hobi menganalisis data, memecahkan teka-teki, dan melakukan eksperimen sains.</p>
+                    <p class="text-xs font-bold text-skybrand-700">Jurusan/Karier: Ilmu Komputer, Kedokteran, Farmasi, Data Analyst, Bioteknologi.</p>
+                </div>
+
+                <!-- A -->
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 border-slate-900/15 hover:border-slate-900 transition-all shadow-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-display w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 font-bold text-2xl flex items-center justify-center group-hover:bg-skybrand-500 group-hover:text-white group-hover:border-slate-900 transition-colors">A</div>
+                        <span class="font-display text-xs font-bold px-3 py-1 rounded-lg bg-cream-200 text-slate-800 uppercase">The Creators</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Artistic (Artistik)</h3>
+                    <p class="text-sm text-slate-600 mb-3">Kreatif, ekspresif, imajinatif, dan kurang suka aturan yang terlalu kaku. Suka menciptakan karya orisinal.</p>
+                    <p class="text-xs font-bold text-skybrand-700">Jurusan/Karier: Desain Komunikasi Visual, Musik, Content Creator, Arsitektur, Sastra.</p>
+                </div>
+
+                <!-- S -->
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 border-slate-900/15 hover:border-slate-900 transition-all shadow-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-display w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 font-bold text-2xl flex items-center justify-center group-hover:bg-skybrand-500 group-hover:text-white group-hover:border-slate-900 transition-colors">S</div>
+                        <span class="font-display text-xs font-bold px-3 py-1 rounded-lg bg-cream-200 text-slate-800 uppercase">The Helpers</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Social (Sosial)</h3>
+                    <p class="text-sm text-slate-600 mb-3">Empati tinggi, senang mengajar, membantu orang lain, berdiskusi, dan bekerja dalam tim yang hangat.</p>
+                    <p class="text-xs font-bold text-skybrand-700">Jurusan/Karier: Psikologi, Pendidikan Guru, Keperawatan, Ilmu Komunikasi, HRD.</p>
+                </div>
+
+                <!-- E -->
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 border-slate-900/15 hover:border-slate-900 transition-all shadow-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-display w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 font-bold text-2xl flex items-center justify-center group-hover:bg-skybrand-500 group-hover:text-white group-hover:border-slate-900 transition-colors">E</div>
+                        <span class="font-display text-xs font-bold px-3 py-1 rounded-lg bg-cream-200 text-slate-800 uppercase">The Persuaders</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Enterprising (Wirausaha)</h3>
+                    <p class="text-sm text-slate-600 mb-3">Percaya diri, jago negosiasi, suka memimpin proyek, berani ambil risiko, dan tertarik dunia bisnis.</p>
+                    <p class="text-xs font-bold text-skybrand-700">Jurusan/Karier: Manajemen Bisnis, Digital Marketing, Hukum, Entrepreneur, Public Relations.</p>
+                </div>
+
+                <!-- C -->
+                <div class="bg-cream-50 rounded-2xl p-6 border-2 border-slate-900/15 hover:border-slate-900 transition-all shadow-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-display w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 font-bold text-2xl flex items-center justify-center group-hover:bg-skybrand-500 group-hover:text-white group-hover:border-slate-900 transition-colors">C</div>
+                        <span class="font-display text-xs font-bold px-3 py-1 rounded-lg bg-cream-200 text-slate-800 uppercase">The Organizers</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-1">Conventional (Konvensional)</h3>
+                    <p class="text-sm text-slate-600 mb-3">Terstruktur, teliti dengan detail, rapi mengatur jadwal/dokumen, dan jago mengelola angka atau sistem.</p>
+                    <p class="text-xs font-bold text-skybrand-700">Jurusan/Karier: Akuntansi, Administrasi Perkantoran, Perpajakan, Sistem Informasi, Aktuaria.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BLOG & EKSPLORASI KARIER SECTION ================= -->
+    <section id="blog-section" class="py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Blog & Pencarian -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-display text-xs font-bold uppercase tracking-widest text-skybrand-900 bg-skybrand-200 px-3.5 py-1.5 rounded-lg border border-skybrand-400">Blog RIASECplore</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Eksplorasi Artikel & Jurusan</h2>
+                    <p class="text-slate-700 mt-2 text-sm sm:text-base font-medium">Filter artikel berdasarkan kode RIASEC kamu untuk menemukan jurusan kuliah & prospek kerja SMK/SMA.</p>
+                </div>
+
+                <!-- Kotak Pencarian -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                    <input type="text" id="search-input" placeholder="Cari jurusan, profesi, atau tips..." 
+                        class="w-full pl-11 pr-4 py-3 rounded-2xl bg-cream-50 border-2 border-slate-900/20 focus:outline-none focus:border-skybrand-500 text-sm font-medium transition-all">
+                </div>
+            </div>
+
+            <!-- Filter Pills RIASEC -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-10" id="filter-container">
+                <button data-filter="ALL" class="font-display filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-skybrand-500 text-white border-2 border-slate-900 shadow-sm transition-all">
+                    Semua Tipe (6)
+                </button>
+                <button data-filter="R" class="font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all">
+                    <span class="text-skybrand-600 font-bold mr-1">R</span> Realistic
+                </button>
+                <button data-filter="I" class="font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all">
+                    <span class="text-skybrand-600 font-bold mr-1">I</span> Investigative
+                </button>
+                <button data-filter="A" class="font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all">
+                    <span class="text-skybrand-600 font-bold mr-1">A</span> Artistic
+                </button>
+                <button data-filter="S" class="font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all">
+                    <span class="text-skybrand-600 font-bold mr-1">S</span> Social
+                </button>
+                <button data-filter="E" class="font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all">
+                    <span class="text-skybrand-600 font-bold mr-1">E</span> Enterprising
+                </button>
+                <button data-filter="C" class="font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all">
+                    <span class="text-skybrand-600 font-bold mr-1">C</span> Conventional
+                </button>
+            </div>
+
+            <!-- Featured Article (Artikel Utama) -->
+            <div id="featured-article-container" class="mb-12">
+                <!-- Diisi dinamis oleh JS saat filter ALL -->
+            </div>
+
+            <!-- Grid Daftar Artikel Blog -->
+            <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Kartu Artikel dirender via JavaScript -->
+            </div>
+
+            <!-- State Kosong jika pencarian tidak ditemukan -->
+            <div id="empty-state" class="hidden text-center py-16 bg-cream-50 rounded-3xl border-2 border-slate-900/15">
+                <div class="w-16 h-16 rounded-2xl bg-skybrand-100 text-skybrand-600 border-2 border-skybrand-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-face-thinking"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Artikel Tidak Ditemukan</h3>
+                <p class="text-slate-600 text-sm mb-5">Coba kata kunci lain atau reset filter kategori RIASEC di atas.</p>
+                <button onclick="resetFilters()" class="font-display px-5 py-2.5 rounded-xl bg-skybrand-500 text-white border-2 border-slate-900 text-sm font-bold hover:bg-skybrand-400 transition-colors">
+                    Tampilkan Semua Artikel
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NEWSLETTER / KOMUNITAS CTA ================= -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-skybrand-400 rounded-3xl p-8 sm:p-12 text-slate-900 border-2 border-slate-900 shadow-brutal relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-64 h-64 bg-white/20 rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <span class="font-display inline-block px-3.5 py-1 rounded-lg bg-cream-50 border border-slate-900 text-xs font-bold tracking-wider uppercase mb-3">Info SNBP, SNBT & Lowongan SMK</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold mb-3 text-slate-900">Jangan Ketinggalan Insight Karier Mingguan!</h2>
+                    <p class="text-slate-800 font-medium text-sm sm:text-base max-w-xl">
+                        Dapatkan rangkuman bedah jurusan kuliah, tips portofolio anak SMK, dan info beasiswa langsung ke email kamu setiap akhir pekan.
+                    </p>
+                </div>
+                <div class="lg:col-span-5">
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3">
+                        <input type="email" required placeholder="Masukkan email aktifmu..." 
+                            class="flex-1 px-5 py-3.5 rounded-2xl bg-cream-50 text-slate-900 placeholder-slate-500 border-2 border-slate-900 text-sm font-semibold focus:outline-none">
+                        <button type="submit" class="font-display px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all whitespace-nowrap">
+                            Gabung Gratis
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="text-xs font-bold text-slate-900 mt-2.5 hidden"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-cream-200 border-t-2 border-slate-900/10 mt-12 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-cream-300">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-skybrand-500 border-2 border-slate-900 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl text-slate-900">RIASEC<span class="text-skybrand-500">plore</span></span>
+                    </div>
+                    <p class="text-sm text-slate-700 max-w-md leading-relaxed font-medium">
+                        Platform blog edukasi karier dan pemilihan jurusan berbasis psikologi RIASEC yang dirancang khusus untuk membantu siswa SMA dan SMK merancang masa depan dengan percaya diri.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider">Kategori RIASEC</h4>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li><a href="#blog-section" onclick="selectFilter('R')" class="hover:text-skybrand-600">Realistic (Praktis)</a></li>
+                        <li><a href="#blog-section" onclick="selectFilter('I')" class="hover:text-skybrand-600">Investigative (Analitis)</a></li>
+                        <li><a href="#blog-section" onclick="selectFilter('A')" class="hover:text-skybrand-600">Artistic (Kreatif)</a></li>
+                        <li><a href="#blog-section" onclick="selectFilter('S')" class="hover:text-skybrand-600">Social (Sosial)</a></li>
+                        <li><a href="#blog-section" onclick="selectFilter('E')" class="hover:text-skybrand-600">Enterprising (Bisnis)</a></li>
+                        <li><a href="#blog-section" onclick="selectFilter('C')" class="hover:text-skybrand-600">Conventional (Terstruktur)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 mb-3 text-sm uppercase tracking-wider">Jalur Lulusan</h4>
+                    <ul class="space-y-2 text-sm text-slate-700 font-medium">
+                        <li><a href="#blog-section" class="hover:text-skybrand-600">Persiapan Kuliah (SNBP/SNBT)</a></li>
+                        <li><a href="#blog-section" class="hover:text-skybrand-600">Siap Kerja Lulusan SMK</a></li>
+                        <li><a href="#blog-section" class="hover:text-skybrand-600">Politeknik & Vokasi</a></li>
+                        <li><a href="#riasec-guide" class="hover:text-skybrand-600">Panduan Tes Minat Bakat</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold text-slate-600">
+                <p>&copy; 2026 RIASECplore. Dibuat untuk Pelajar SMA & SMK Indonesia.</p>
+                <div class="flex items-center gap-4 text-base text-slate-800">
+                    <a href="#" class="hover:text-skybrand-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-skybrand-500 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="hover:text-skybrand-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL BACA ARTIKEL ================= -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+        <div class="bg-cream-50 w-full max-w-3xl rounded-3xl shadow-2xl border-2 border-slate-900 overflow-hidden my-auto transform transition-all">
+            <!-- Header Modal -->
+            <div class="relative h-56 sm:h-72 bg-skybrand-100 border-b-2 border-slate-900">
+                <img id="modal-img" src="" alt="Cover Artikel" class="w-full h-full object-cover">
+                <button onclick="closeArticleModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream-50 hover:bg-white border-2 border-slate-900 text-slate-900 flex items-center justify-center shadow-md transition-transform hover:scale-105">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 flex items-center gap-2">
+                    <span id="modal-badge" class="font-display px-3.5 py-1.5 rounded-xl bg-skybrand-500 text-white border border-slate-900 text-xs font-bold shadow-sm"></span>
+                    <span id="modal-target" class="px-3.5 py-1.5 rounded-xl bg-cream-50 text-slate-900 border border-slate-900 text-xs font-bold shadow-sm"></span>
+                </div>
+            </div>
+
+            <!-- Konten Artikel -->
+            <div class="p-6 sm:p-8 max-h-[65vh] overflow-y-auto">
+                <div class="flex items-center gap-4 text-xs text-slate-600 font-bold mb-3">
+                    <span id="modal-date"><i class="fa-regular fa-calendar mr-1"></i> 12 Mei 2026</span>
+                    <span id="modal-readtime"><i class="fa-regular fa-clock mr-1"></i> 4 menit baca</span>
+                </div>
+                <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-5"></h2>
+                
+                <!-- Isi Artikel HTML -->
+                <div id="modal-body" class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                </div>
+
+                <!-- Kotak Rekomendasi Jurusan / Profesi di Dalam Modal -->
+                <div class="mt-8 p-5 rounded-2xl bg-skybrand-100/80 border-2 border-skybrand-400">
+                    <h4 class="font-display font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-skybrand-600"></i> Rekomendasi Jurusan Kuliah & Jalur SMK:
+                    </h4>
+                    <div id="modal-majors" class="flex flex-wrap gap-2 mt-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL MINI KUIS RIASEC ================= -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm p-4 flex items-center justify-center">
+        <div class="bg-cream-50 w-full max-w-xl rounded-3xl shadow-2xl border-2 border-slate-900 p-6 sm:p-8 relative">
+            <button onclick="closeQuizModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream-200 hover:bg-cream-300 border border-slate-900 text-slate-900 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Konten Kuis -->
+            <div id="quiz-content">
+                <div class="font-display inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-skybrand-100 border border-skybrand-400 text-skybrand-900 text-xs font-bold mb-3">
+                    <i class="fa-solid fa-sparkles"></i> Mini Kuis Cepat
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2">Cek Kecenderungan RIASEC-mu</h3>
+                <p class="text-xs sm:text-sm text-slate-600 font-medium mb-6">Pilih aktivitas yang paling menggambarkan diri kamu saat di sekolah atau waktu luang!</p>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-cream-200 border border-slate-900/20 h-2.5 rounded-full mb-6 overflow-hidden">
+                    <div id="quiz-progress" class="bg-skybrand-500 h-full transition-all duration-300" style="width: 33%"></div>
+                </div>
+
+                <!-- Pertanyaan -->
+                <div id="quiz-question-box">
+                    <h4 id="quiz-question-text" class="font-display font-bold text-base sm:text-lg text-slate-900 mb-4"></h4>
+                    <div id="quiz-options" class="space-y-2.5">
+                        <!-- Opsi jawaban via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hasil Kuis -->
+            <div id="quiz-result" class="hidden text-center py-4">
+                <div id="result-letter" class="font-display w-20 h-20 rounded-2xl bg-skybrand-500 text-white border-2 border-slate-900 font-bold text-4xl flex items-center justify-center mx-auto mb-4 shadow-brutal">
+                    A
+                </div>
+                <span class="font-display text-xs font-bold uppercase tracking-wider text-skybrand-600">Tipe Dominan Kamu Adalah</span>
+                <h3 id="result-title" class="font-display text-2xl font-bold text-slate-900 mt-1 mb-2">Artistic (Si Kreatif)</h3>
+                <p id="result-desc" class="text-sm text-slate-700 font-medium leading-relaxed mb-6 max-w-md mx-auto"></p>
+                
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button id="result-filter-btn" class="font-display px-6 py-3 rounded-2xl bg-skybrand-500 hover:bg-skybrand-400 text-white border-2 border-slate-900 font-bold text-sm shadow-brutal transition-all">
+                        Baca Artikel Sesuai Tipeku
+                    </button>
+                    <button onclick="resetQuiz()" class="font-display px-6 py-3 rounded-2xl bg-cream-200 hover:bg-cream-300 text-slate-900 border-2 border-slate-900/20 font-bold text-sm transition-all">
+                        Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script>
+        // 1. Data Referensi 6 Tipe RIASEC untuk Hero & Kuis
+        const riasecProfiles = {
+            R: {
+                code: 'R',
+                name: 'Realistic (Si Praktis)',
+                short: 'Praktis & Teknis',
+                tagline: 'Suka kerja nyata, mesin, & praktik langsung',
+                desc: 'Kamu lebih suka langsung turun tangan mempraktikkan sesuatu daripada duduk lama mendengarkan teori. Anak SMK Teknik atau siswa SMA yang hobi bongkar pasang alat sangat cocok di sini!',
+                icon: 'fa-screwdriver-wrench'
+            },
+            I: {
+                code: 'I',
+                name: 'Investigative (Si Analitis)',
+                short: 'Riset & Logika',
+                tagline: 'Suka memecahkan masalah, sains, & data',
+                desc: 'Rasa ingin tahumu tinggi! Kamu senang mencari tahu "kenapa sesuatu bisa terjadi", suka berhitung, eksperimen laboratorium, atau ngoding memecahkan bug.',
+                icon: 'fa-microscope'
+            },
+            A: {
+                code: 'A',
+                name: 'Artistic (Si Kreatif)',
+                short: 'Seni & Ekspresi',
+                tagline: 'Penuh ide segar, estetika, & anti-monoton',
+                desc: 'Kamu punya imajinasi luas dan senang mengekspresikan diri lewat visual, musik, tulisan, atau konten digital. Lingkungan kerja yang fleksibel bikin potensimu meledak!',
+                icon: 'fa-palette'
+            },
+            S: {
+                code: 'S',
+                name: 'Social (Si Penolong)',
+                short: 'Edukasi & Empati',
+                tagline: 'Senang berinteraksi, mengajar, & membantu sesama',
+                desc: 'Kamu sering jadi tempat curhat teman sekelas! Kamu punya empati besar, jago berkomunikasi, dan merasa bahagia saat bisa memberi dampak positif buat orang lain.',
+                icon: 'fa-hand-holding-heart'
+            },
+            E: {
+                code: 'E',
+                name: 'Enterprising (Si Penggerak)',
+                short: 'Bisnis & Leadership',
+                tagline: 'Jago persuasi, memimpin tim, & berjiwa bisnis',
+                desc: 'Kamu tipe ketua OSIS atau penggagas acara pensi! Kamu berani mengambil keputusan, pandai meyakinkan orang lain, dan tertarik membangun bisnis sendiri.',
+                icon: 'fa-bullhorn'
+            },
+            C: {
+                code: 'C',
+                name: 'Conventional (Si Terstruktur)',
+                short: 'Data & Kerapian',
+                tagline: 'Teliti, terorganisir, & andal mengelola sistem',
+                desc: 'Catatan sekolahmu paling rapi dan jadwalmu teratur. Kamu sangat teliti dengan angka, dokumen, dan prosedur kerja yang jelas serta terukur.',
+                icon: 'fa-table-list'
+            }
+        };
+
+        // 2. Data Artikel Blog Karier (Konten Kaya & Relatable untuk SMA/SMK)
+        const blogArticles = [
+            {
+                id: 1,
+                featured: true,
+                type: 'I',
+                typeName: 'Investigative (I)',
+                target: 'SMA & SMK RPL/TKJ',
+                title: 'Anak IPA & SMK IT Wajib Tahu: Bedanya Data Scientist, AI Engineer, dan Software Developer!',
+                excerpt: 'Sama-sama berkutat dengan kode dan logika, tapi fokus kerjanya beda jauh. Yuk kenali mana yang paling pas buat tipe Investigative sepertimu.',
+                date: '4 Desember 2026',
+                readTime: '5 menit baca',
+                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+                majors: ['Ilmu Komputer', 'Teknik Informatika', 'Sains Data', 'SMK Rekayasa Perangkat Lunak', 'Statistika'],
+                content: `
+                    <p>Buat kamu yang punya skor tinggi di tipe <strong>Investigative (I)</strong>, dunia teknologi dan analisis data adalah taman bermain yang super seru. Tapi sering kali siswa SMA maupun SMK bingung memilih spesialisasi saat masuk kuliah atau melamar magang.</p>
+                    <h4 class="font-display font-bold text-slate-900 text-lg mt-4">1. Software Developer (Si Pembangun Sistem)</h4>
+                    <p>Fokus utamanya adalah merancang, membangun, dan memelihara aplikasi web maupun mobile. Jika kamu suka melihat hasil program yang bisa langsung dipakai user, jalur ini sangat pas.</p>
+                    <h4 class="font-display font-bold text-slate-900 text-lg mt-4">2. Data Scientist (Si Detektif Angka)</h4>
+                    <p>Cocok buat kamu yang suka matematika, statistika, dan mencari pola tersembunyi dari jutaan data untuk membantu perusahaan mengambil keputusan bisnis.</p>
+                    <h4 class="font-display font-bold text-slate-900 text-lg mt-4">3. AI & Machine Learning Engineer</h4>
+                    <p>Melatih komputer agar bisa berpikir dan mengenali pola secara otomatis. Bidang ini butuh fondasi logika algoritma dan riset yang kuat.</p>
+                `
+            },
+            {
+                id: 2,
+                featured: false,
+                type: 'A',
+                typeName: 'Artistic (A)',
+                target: 'SMA & SMK DKV/Multimedia',
+                title: 'Hobi Gambar & Edit Video di HP? Ini Cara Ubah Bakat Artistic Jadi Karier Bergaji Tinggi!',
+                excerpt: 'Siapa bilang anak seni masa depannya suram? Di era ekonomi kreatif, tipe Artistic justru paling dicari brand besar.',
+                date: '1 Desember 2026',
+                readTime: '4 menit baca',
+                image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
+                majors: ['Desain Komunikasi Visual (DKV)', 'Desain Produk', 'Film & Televisi', 'UI/UX Design', 'SMK Animasi'],
+                content: `
+                    <p>Siswa bertipe <strong>Artistic (A)</strong> sering merasa bosan dengan hafalan rumus yang kaku. Kamu lebih hidup saat mendesain poster acara sekolah, mengedit video TikTok/Reels, atau menulis cerita.</p>
+                    <p>Kabar baiknya, industri digital saat ini sangat membutuhkan <strong>UI/UX Designer</strong>, <strong>Motion Graphic Artist</strong>, dan <strong>Creative Director</strong>. Mulai sekarang, kumpulkan semua karya terbaikmu di Behance, Dribbble, atau Instagram sebagai portofolio sejak bangku sekolah!</p>
+                `
+            },
+            {
+                id: 3,
+                featured: false,
+                type: 'R',
+                typeName: 'Realistic (R)',
+                target: 'SMK Teknik & SMA',
+                title: 'Lulus SMK Langsung Kerja vs Kuliah Vokasi: Panduan Jitu untuk Tipe Realistic',
+                excerpt: 'Nggak suka kerja kantoran yang cuma duduk depan laptop? Intip peluang karier lapangan dan teknik dengan prospek cerah.',
+                date: '28 November 2026',
+                readTime: '6 menit baca',
+                image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80',
+                majors: ['Teknik Elektro', 'Teknik Mesin', 'Politeknik Manufaktur', 'Teknologi Rekayasa Otomotif', 'Agroteknologi'],
+                content: `
+                    <p>Pemilik kepribadian <strong>Realistic (R)</strong> belajar paling cepat lewat praktik langsung (<em>hands-on</em>). Jika kamu anak SMK jurusan Teknik Kendaraan Ringan, Mesin, atau Kelistrikan, kamu sudah punya modal besar!</p>
+                    <p>Kamu bisa memilih langsung bekerja melalui Bursa Kerja Khusus (BKK) sekolah atau melanjutkan ke jalur <strong>Sarjana Terapan (D4) di Politeknik</strong> yang porsi praktiknya mencapai 60-70%.</p>
+                `
+            },
+            {
+                id: 4,
+                featured: false,
+                type: 'S',
+                typeName: 'Social (S)',
+                target: 'SMA & SMK Kesehatan/Perhotelan',
+                title: 'Sering Jadi Tempat Curhat Satu Kelas? Kenali Karier Impian Tipe Social!',
+                excerpt: 'Kemampuan mendengarkan dan empati adalah superpower. Yuk cek jurusan kuliah dan kerja yang butuh kehangatan hatimu.',
+                date: '25 November 2026',
+                readTime: '4 menit baca',
+                image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80',
+                majors: ['Psikologi', 'Ilmu Keperawatan', 'Pendidikan Guru', 'Ilmu Komunikasi', 'SMK Perhotelan & Layanan Kesehatan'],
+                content: `
+                    <p>Kalau teman-temanmu selalu datang ke kamu saat lagi sedih atau bingung, selamat—kamu punya bakat alami tipe <strong>Social (S)</strong>!</p>
+                    <p>Di dunia kerja, kemampuan interpersonal tidak bisa digantikan oleh AI. Profesi seperti <strong>Psikolog Klinis</strong>, <strong>HR People Development</strong>, <strong>Tenaga Medis</strong>, hingga <strong>Konselor Pendidikan</strong> sangat mengandalkan ketulusan dan keterampilan komunikasi manusia.</p>
+                `
+            },
+            {
+                id: 5,
+                featured: false,
+                type: 'E',
+                typeName: 'Enterprising (E)',
+                target: 'SMA & SMK Pemasaran',
+                title: 'Jualan Online Sejak SMA? Ini Jurusan Kuliah untuk Calon Founder Startup & CEO!',
+                excerpt: 'Punya nyali berbisnis dan jago meyakinkan orang lain adalah ciri khas tipe Enterprising. Asah terus jiwa kepemimpinanmu!',
+                date: '20 November 2026',
+                readTime: '5 menit baca',
+                image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
+                majors: ['Manajemen Bisnis', 'Kewirausahaan', 'Bisnis Digital', 'Ilmu Hukum', 'SMK Bisnis Daring & Pemasaran'],
+                content: `
+                    <p>Tipe <strong>Enterprising (E)</strong> selalu melihat peluang di mana orang lain melihat masalah. Aktif di OSIS, jadi panitia sponsorship pensi, atau jualan pre-order jajanan di kelas adalah latihan terbaikmu.</p>
+                    <p>Jurusan seperti <strong>Bisnis Digital</strong> atau <strong>Manajemen</strong> akan membekalimu ilmu strategi pemasaran, manajemen keuangan bisnis, dan negosiasi investor.</p>
+                `
+            },
+            {
+                id: 6,
+                featured: false,
+                type: 'C',
+                typeName: 'Conventional (C)',
+                target: 'SMA IPS & SMK Akuntansi',
+                title: 'Suka Kerapian, Excel, dan Hitungan Presisi? Tipe Conventional Banyak Dicari Perusahaan!',
+                excerpt: 'Setiap perusahaan butuh orang teliti yang menjaga sistem tetap berjalan mulus tanpa kesalahan administrasi.',
+                date: '15 November 2026',
+                readTime: '4 menit baca',
+                image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
+                majors: ['Akuntansi', 'Perpajakan', 'Administrasi Bisnis', 'Sistem Informasi', 'SMK Akuntansi & Keuangan Lembaga'],
+                content: `
+                    <p>Jangan salah sangka, kata "Conventional" bukan berarti kuno! Dalam teori Holland, tipe <strong>Conventional (C)</strong> adalah sosok yang andal mengelola data, terstruktur, dan punya akurasi tinggi.</p>
+                    <p>Lulusan jurusan Akuntansi, Keuangan, atau Administrasi Perkantoran dengan penguasaan <em>Microsoft Excel</em> tingkat lanjut dan <em>software</em> ERP selalu menjadi tulang punggung operasional di setiap industri.</p>
+                `
+            }
+        ];
+
+        // 3. Data Pertanyaan Mini Kuis RIASEC (3 Pertanyaan Cepat & Relatable)
+        const quizQuestions = [
+            {
+                question: "1. Kalau sekolah lagi ngadain acara pensi atau classmeeting, kamu paling semangat ambil bagian apa?",
+                options: [
+                    { text: "Ngurus perlengkapan panggung, sound system, & dekorasi fisik", type: "R" },
+                    { text: "Merancang konsep desain poster, video teaser, atau tampil musik", type: "A" },
+                    { text: "Jadi koordinator acara, cari sponsor, & promosi tiket", type: "E" },
+                    { text: "Ngatur jadwal rundown, registrasi peserta, & laporan keuangan", type: "C" }
+                ]
+            },
+            {
+                question: "2. Di waktu luang akhir pekan, kegiatan mana yang paling bikin kamu lupa waktu?",
+                options: [
+                    { text: "Nonton video sains/teknologi, main puzzle logika, atau ngoding", type: "I" },
+                    { text: "Nongkrong, dengerin curhat teman, atau ikut kegiatan relawan", type: "S" },
+                    { text: "Menggambar, nulis cerita, edit foto, atau main alat musik", type: "A" },
+                    { text: "Ngerakit sesuatu, olahraga outdoor, atau otak-atik kendaraan", type: "R" }
+                ]
+            },
+            {
+                question: "3. Lingkungan kerja impian kamu setelah lulus nanti seperti apa?",
+                options: [
+                    { text: "Laboratorium riset atau perusahaan teknologi penuh tantangan analisis", type: "I" },
+                    { text: "Sekolah, rumah sakit, atau komunitas tempat membantu banyak orang", type: "S" },
+                    { text: "Startup atau perusahaan dinamis tempat bisa memimpin tim & bisnis", type: "E" },
+                    { text: "Kantor modern yang rapi dengan sistem kerja & data yang teratur", type: "C" }
+                ]
+            }
+        ];
+
+        // State Aplikasi
+        let selectedHeroType = 'R';
+        let currentFilter = 'ALL';
+        let searchQuery = '';
+        let currentQuizStep = 0;
+        let quizScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+        // ================= INISIALISASI HERO INTERAKTIF =================
+        function renderHeroRiasec() {
+            const grid = document.getElementById('hero-riasec-grid');
+            grid.innerHTML = '';
+
+            Object.values(riasecProfiles).forEach(profile => {
+                const isSelected = profile.code === selectedHeroType;
+                const btn = document.createElement('button');
+                btn.className = `p-3 rounded-2xl border-2 text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                    isSelected 
+                    ? 'bg-skybrand-500 text-white border-slate-900 shadow-sm scale-[1.03]' 
+                    : 'bg-cream-100 text-slate-800 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100'
+                }`;
+                btn.innerHTML = `
+                    <span class="font-display text-2xl font-bold">${profile.code}</span>
+                    <span class="text-[11px] font-bold ${isSelected ? 'text-skybrand-50' : 'text-slate-600'}">${profile.short.split(' ')[0]}</span>
+                `;
+                btn.onclick = () => {
+                    selectedHeroType = profile.code;
+                    renderHeroRiasec();
+                    updateHeroPreview();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateHeroPreview() {
+            const p = riasecProfiles[selectedHeroType];
+            document.getElementById('preview-badge').textContent = p.code;
+            document.getElementById('preview-title').textContent = p.name;
+            document.getElementById('preview-tagline').textContent = p.tagline;
+            document.getElementById('preview-desc').textContent = p.desc;
+        }
+
+        function filterFromHero() {
+            selectFilter(selectedHeroType);
+            document.getElementById('blog-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ================= RENDER ARTIKEL BLOG & FILTER =================
+        function renderBlog() {
+            const featuredContainer = document.getElementById('featured-article-container');
+            const blogGrid = document.getElementById('blog-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            // Filter artikel berdasarkan kategori RIASEC & kata kunci pencarian
+            const filtered = blogArticles.filter(art => {
+                const matchType = currentFilter === 'ALL' || art.type === currentFilter;
+                const q = searchQuery.toLowerCase();
+                const matchSearch = art.title.toLowerCase().includes(q) || 
+                                    art.excerpt.toLowerCase().includes(q) || 
+                                    art.majors.some(m => m.toLowerCase().includes(q));
+                return matchType && matchSearch;
+            });
+
+            // Tampilkan Featured Article hanya jika filter ALL dan pencarian kosong
+            if (currentFilter === 'ALL' && searchQuery.trim() === '') {
+                const feat = blogArticles.find(a => a.featured);
+                if (feat) {
+                    featuredContainer.innerHTML = `
+                        <article onclick="openArticleModal(${feat.id})" class="cursor-pointer group bg-cream-50 rounded-3xl border-2 border-slate-900 overflow-hidden shadow-brutal hover:-translate-y-1 transition-all grid grid-cols-1 lg:grid-cols-12">
+                            <div class="lg:col-span-6 relative h-64 lg:h-auto overflow-hidden bg-skybrand-100 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-900">
+                                <img src="${feat.image}" alt="${feat.title}" onerror="this.src='https://placehold.co/800x500/E0F2FE/0284C7?text=RIASECplore'" 
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="font-display absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-skybrand-500 text-white border border-slate-900 text-xs font-bold shadow-md">
+                                    ⭐ Artikel Pilihan Minggu Ini
+                                </span>
+                            </div>
+                            <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                                <div class="flex flex-wrap items-center gap-2 mb-3">
+                                    <span class="font-display px-3 py-1 rounded-lg bg-skybrand-100 border border-skybrand-400 text-skybrand-900 text-xs font-bold">${feat.typeName}</span>
+                                    <span class="px-3 py-1 rounded-lg bg-cream-200 text-slate-800 text-xs font-bold">${feat.target}</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 group-hover:text-skybrand-600 transition-colors mb-3 leading-snug">
+                                    ${feat.title}
+                                </h3>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6 font-medium">
+                                    ${feat.excerpt}
+                                </p>
+                                <div class="flex items-center justify-between pt-4 border-t border-cream-300 text-xs font-bold text-slate-600">
+                                    <span>${feat.date} • ${feat.readTime}</span>
+                                    <span class="font-display text-skybrand-600 font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                        Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                    featuredContainer.classList.remove('hidden');
+                }
+            } else {
+                featuredContainer.classList.add('hidden');
+            }
+
+            // Daftar kartu grid (jika mode ALL & tanpa search, kecualikan artikel featured agar tidak duplikat)
+            const gridItems = (currentFilter === 'ALL' && searchQuery.trim() === '') 
+                ? filtered.filter(a => !a.featured) 
+                : filtered;
+
+            blogGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            gridItems.forEach(art => {
+                const card = document.createElement('article');
+                card.onclick = () => openArticleModal(art.id);
+                card.className = "cursor-pointer group bg-cream-50 rounded-3xl border-2 border-slate-900/15 hover:border-slate-900 overflow-hidden shadow-sm hover:shadow-brutal transition-all flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 bg-skybrand-100 overflow-hidden border-b border-slate-900/10">
+                            <img src="${art.image}" alt="${art.title}" onerror="this.src='https://placehold.co/600x400/E0F2FE/0284C7?text=RIASECplore'" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="font-display absolute top-3 left-3 px-3 py-1 rounded-xl bg-skybrand-500 text-white border border-slate-900 text-xs font-bold shadow-sm">
+                                ${art.typeName}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block text-[11px] font-bold text-skybrand-900 bg-skybrand-100 px-2.5 py-1 rounded-md mb-2.5">
+                                ${art.target}
+                            </span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-skybrand-600 transition-colors leading-snug mb-2.5">
+                                ${art.title}
+                            </h3>
+                            <p class="text-slate-600 text-sm line-clamp-3 leading-relaxed">
+                                ${art.excerpt}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-cream-100/80 border-t border-cream-300 flex items-center justify-between text-xs font-bold text-slate-600">
+                        <span>${art.readTime}</span>
+                        <span class="font-display text-skybrand-600 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Baca <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </span>
+                    </div>
+                `;
+                blogGrid.appendChild(card);
+            });
+        }
+
+        // Fungsi Pilih Filter Kategori
+        function selectFilter(type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.className = "font-display filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-skybrand-500 text-white border-2 border-slate-900 shadow-sm transition-all";
+                } else {
+                    btn.className = "font-display filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-slate-800 border-2 border-slate-900/15 hover:border-slate-900 hover:bg-skybrand-100 transition-all";
+                }
+            });
+            renderBlog();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            selectFilter('ALL');
+        }
+
+        // ================= MODAL ARTIKEL =================
+        function openArticleModal(id) {
+            const art = blogArticles.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('modal-img').src = art.image;
+            document.getElementById('modal-badge').textContent = art.typeName;
+            document.getElementById('modal-target').textContent = art.target;
+            document.getElementById('modal-date').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${art.date}`;
+            document.getElementById('modal-readtime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${art.readTime}`;
+            document.getElementById('modal-title').textContent = art.title;
+            document.getElementById('modal-body').innerHTML = art.content;
+
+            const majorsBox = document.getElementById('modal-majors');
+            majorsBox.innerHTML = art.majors.map(m => 
+                `<span class="px-3 py-1.5 rounded-xl bg-white border border-slate-900/20 text-slate-900 text-xs font-bold shadow-sm">${m}</span>`
+            ).join('');
+
+            document.getElementById('article-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ================= LOGIKA MINI KUIS RIASEC =================
+        function openQuizModal() {
+            resetQuiz();
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quiz-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function resetQuiz() {
+            currentQuizStep = 0;
+            quizScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizStep];
+            const progressPercent = ((currentQuizStep + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-2xl bg-cream-100 hover:bg-skybrand-100 border-2 border-slate-900/15 hover:border-slate-900 text-sm font-bold text-slate-800 transition-all flex items-center justify-between group";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <i class="fa-solid fa-arrow-right text-skybrand-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                `;
+                btn.onclick = () => handleQuizAnswer(opt.type);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(type) {
+            quizScores[type] += 1;
+            currentQuizStep++;
+
+            if (currentQuizStep < quizQuestions.length) {
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            // Cari skor tertinggi
+            let topType = 'A';
+            let maxScore = -1;
+            for (const [key, val] of Object.entries(quizScores)) {
+                if (val > maxScore) {
+                    maxScore = val;
+                    topType = key;
+                }
+            }
+
+            const profile = riasecProfiles[topType];
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            document.getElementById('result-letter').textContent = profile.code;
+            document.getElementById('result-title').textContent = profile.name;
+            document.getElementById('result-desc').textContent = profile.desc;
+
+            const filterBtn = document.getElementById('result-filter-btn');
+            filterBtn.onclick = () => {
+                closeQuizModal();
+                selectFilter(topType);
+                document.getElementById('blog-section').scrollIntoView({ behavior: 'smooth' });
+            };
+        }
+
+        // ================= EVENT LISTENERS =================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeroRiasec();
+            updateHeroPreview();
+            renderBlog();
+
+            // Event tombol filter
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => selectFilter(btn.dataset.filter));
+            });
+
+            // Event pencarian real-time
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderBlog();
+            });
+
+            // Toggle menu mobile
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            // Form Newsletter
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msg = document.getElementById('newsletter-msg');
+                msg.textContent = "🎉 Yeay! Email kamu berhasil terdaftar di buletin RIASECplore.";
+                msg.classList.remove('hidden');
+                e.target.reset();
+            });
+
+            // Tutup modal saat klik area luar
+            document.getElementById('article-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'article-modal') closeArticleModal();
+            });
+            document.getElementById('quiz-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'quiz-modal') closeQuizModal();
+            });
+        });
+    </script>
+</body>
+</html>
